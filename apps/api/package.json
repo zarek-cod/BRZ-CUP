@@ -1,0 +1,24 @@
+{
+  "name": "@brz-cup/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/infrastructure/node.ts",
+    "build": "rolldown --config",
+    "preview": "node --env-file-if-exists=.env dist/node.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@brz-cup/config": "workspace:*",
+    "@brz-cup/contracts": "workspace:*",
+    "@hono/node-server": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "rolldown": "catalog:",
+    "typescript": "catalog:"
+  }
+}
