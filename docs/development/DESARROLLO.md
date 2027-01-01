@@ -40,9 +40,11 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium webkit firefox
 pnpm test:e2e
 pnpm audit --audit-level moderate
 ```
 
-Detén `pnpm dev` antes de `pnpm test:e2e` si utiliza el puerto de pruebas de la API. Playwright inicia los dos servidores de vista previa. Con Chrome instalado, puedes usar `BRZ_TEST_BROWSER=chrome` (en PowerShell, `$env:BRZ_TEST_BROWSER = 'chrome'`) para probar con el navegador del sistema.
+Playwright inicia los dos servidores de vista previa. Detén `pnpm dev` antes de las pruebas o ejecuta Playwright con otro puerto de API, por ejemplo `$env:BRZ_API_PORT = '8790'` en PowerShell. GitHub Actions instala los tres navegadores y sus dependencias de Linux.
+
+Usa `pnpm test:e2e --project=webkit` para ejecutar solo WebKit. Con Chrome instalado, puedes usar `$env:BRZ_TEST_BROWSER = 'chrome'` en PowerShell para probar con el Chrome del sistema dentro del proyecto Chromium.

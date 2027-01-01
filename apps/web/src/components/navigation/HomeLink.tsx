@@ -1,10 +1,11 @@
-import { Link } from 'react-router'
+import { ArrowLeft } from 'lucide-react'
 import { routes } from '../../config/routes.ts'
+import { ButtonLink } from '../ui/Button.tsx'
 
 export function HomeLink() {
   return (
-    <Link className="control" to={routes.home}>
-      Volver al inicio
-    </Link>
+    <ButtonLink to={routes.home}>
+      <ArrowLeft aria-hidden="true" size={18} /> Volver al inicio
+    </ButtonLink>
   )
 }

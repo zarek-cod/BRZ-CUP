@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0] — 2027-01-01
+
+- Portada BRZ CUP con logo original, arena ambiental, estado de apertura, cupos, cuenta regresiva, orientación, requisitos y contacto.
+- Navegación responsive y siete vistas para torneo, inscripción, consulta, reglamento, acceso, panel y página no encontrada.
+- Sistema de componentes compartidos y panel provisional con estadísticas vacías, tabla, filtros locales y preferencias visuales.
+- Efectos modulares con densidad adaptable, movimiento reducido y suspensión fuera del área visible.
+- Comprobación de disponibilidad compatible sin `AbortSignal.any` ni `AbortSignal.timeout`. Contratos compartidos optimizados con Zod Mini.
+- Matriz de Chromium, WebKit y Firefox, revisiones de accesibilidad y capturas reales para móvil y escritorio.
+
 ## [0.1.0] — 2027-01-01
 
 - Monorepo pnpm con TypeScript estricto, catálogo de dependencias, ESLint, Prettier y lockfile.

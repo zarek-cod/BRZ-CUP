@@ -1,10 +1,10 @@
-import { z } from 'zod'
+import { z } from 'zod/mini'
 
 export const apiPrefix = '/api'
 export const healthRoute = '/health'
 export const healthPath = `${apiPrefix}${healthRoute}`
 
-export const healthQuerySchema = z.array(z.string()).max(0)
+export const healthQuerySchema = z.array(z.string()).check(z.maxLength(0))
 
 export const healthResponseSchema = z.strictObject({
   ok: z.literal(true),

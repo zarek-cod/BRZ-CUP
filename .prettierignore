@@ -5,7 +5,6 @@ coverage/
 test-results/
 playwright-report/
 AGENTS.md
-docs/design/IDENTIDAD_VISUAL.md
 docs/phases/FASE_01.md
 docs/phases/HOJA_DE_RUTA.md
 docs/security/REQUISITOS.md

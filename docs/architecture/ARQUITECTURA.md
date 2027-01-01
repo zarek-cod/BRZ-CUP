@@ -1,8 +1,16 @@
 # Arquitectura — BRZ CUP
 
+## Implementación de la Fase 02
+
+- La portada es la entrada pública. Inscripción, consulta, reglamento, página no encontrada y el área administrativa se importan bajo demanda. `PublicLayout` y `AdminLayout` reutilizan `PageShell` y vinculan el foco al contenido y a las secciones navegables.
+- Los componentes de formularios, controles, accesibilidad y estados viven en `apps/web/src/components`. `features` contiene la composición por área y `styles` define tokens y estilos por responsabilidad. [Catálogo de componentes](../design/COMPONENTES.md).
+- El ambiente de la portada se compone en `effects/ambient`, `effects/particles`, `effects/glow` y `effects/transitions`. El contexto `VisualPreferences` gobierna el nivel efectivo y guarda una preferencia del navegador. El entorno del sistema tiene prioridad sobre el modo de animación completo.
+- Las vistas de registro, consulta y acceso muestran controles deshabilitados. El panel usa filtros de demostración sobre una tabla vacía y ajustes visuales de alcance local. El backend sigue exponiendo el endpoint de disponibilidad de la Fase 01.
+- El cliente de disponibilidad combina una señal de cancelación externa y un temporizador mediante `AbortController`. Zod Mini conserva la forma de los contratos públicos y reduce el JavaScript de entrada.
+
 ## Implementación de la Fase 01
 
-- `apps/web` contiene la SPA React, Vite y Tailwind CSS. Las rutas públicas y la administrativa reservada usan layouts independientes. La portada obtiene el estado de la API mediante un servicio HTTP con validación de respuesta, tiempo límite y cancelación.
+- `apps/web` contiene la SPA React, Vite y Tailwind CSS. El sitio público obtiene el estado de la API mediante un servicio HTTP con validación de respuesta, tiempo límite y cancelación.
 - `apps/api` contiene Hono. `src/index.ts` exporta la aplicación Fetch y `src/infrastructure/node.ts` la inicia en loopback para desarrollo y vista previa. Rolldown genera un módulo ESM por entrada. La configuración de Cloudflare queda para el despliegue autorizado.
 - `packages/contracts` reúne los esquemas Zod, tipos y rutas públicas reutilizados por el navegador, el servidor y las pruebas. `packages/config` centraliza TypeScript, ESLint y la configuración local de puertos.
 - El tráfico web usa `/api/health` en el mismo origen. Vite lo reenvía al servidor local en desarrollo y vista previa. La infraestructura futura resolverá `/api/*` antes del fallback de la SPA.
