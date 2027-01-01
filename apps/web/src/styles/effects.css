@@ -1,0 +1,200 @@
+.arena-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+}
+.arena-atmosphere > *,
+.particle-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.arena-atmosphere__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 42%;
+}
+.arena-atmosphere__shade {
+  background:
+    linear-gradient(
+      180deg,
+      #09090c12 5%,
+      #0a0a0ce8 43%,
+      #0a0a0cf7 80%,
+      #0a0a0c
+    ),
+    linear-gradient(90deg, #0a0a0c49, #0a0a0c1c);
+}
+.arena-atmosphere__light {
+  background:
+    radial-gradient(ellipse at 74% 35%, #ed263d3d, transparent 50%),
+    radial-gradient(ellipse at 78% 65%, #860f2050, transparent 64%);
+  opacity: 0.65;
+}
+.metal-glints::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 10.5rem,
+    #f5f5f717 10.5rem calc(10.5rem + 1px),
+    transparent calc(10.5rem + 1px) 13rem
+  );
+  mask-image: linear-gradient(
+    105deg,
+    transparent 29%,
+    #000 73%,
+    transparent 100%
+  );
+}
+.metal-glints span {
+  position: absolute;
+  width: 1px;
+  height: 66%;
+  inset-block-start: 12%;
+  inset-inline-start: 73%;
+  background: linear-gradient(transparent, #f5f5f789, #ed263d89, transparent);
+  transform: skewX(-35deg);
+  opacity: 0.45;
+}
+.metal-glints span + span {
+  inset-inline-start: 86%;
+  height: 49%;
+  inset-block-start: 21%;
+  opacity: 0.34;
+}
+.particle-field {
+  width: 100%;
+  height: 100%;
+}
+
+[data-effects='full']
+  .arena-atmosphere[data-active='true']
+  .arena-atmosphere__light {
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+[data-effects='full'] .arena-atmosphere[data-active='true'] .metal-glints span {
+  animation: metal-shine 9s ease-in-out infinite alternate;
+}
+[data-effects='full']
+  .arena-atmosphere[data-active='true']
+  .metal-glints
+  span
+  + span {
+  animation-delay: -3s;
+}
+[data-effects='full'] .hero-logo {
+  animation: logo-reveal 650ms var(--ease) both;
+}
+[data-effects='full'] .route-content {
+  animation: page-enter var(--standard) var(--ease) both;
+}
+[data-effects='full'] [data-reveal='true'] {
+  animation: section-reveal 480ms var(--ease) both;
+}
+[data-effects='full'] .loading-indicator > span,
+[data-effects='full'] .api-status[data-api-state='checking'] button svg {
+  animation: loader-spin 900ms linear infinite;
+}
+[data-effects='full'] .skeleton {
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+[data-effects='off'] :is(.metal-glints, .arena-atmosphere__light) {
+  display: none;
+}
+:is([data-effects='off'], [data-effects='reduced']) .button {
+  transition: none;
+  transform: none;
+}
+
+@keyframes ambient-drift {
+  from {
+    opacity: 0.43;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.88;
+    transform: scale(1.08) translateX(-2%);
+  }
+}
+@keyframes metal-shine {
+  from {
+    opacity: 0.24;
+  }
+  to {
+    opacity: 0.62;
+  }
+}
+@keyframes logo-reveal {
+  from {
+    opacity: 0.58;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0.84;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes section-reveal {
+  from {
+    opacity: 0.77;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes skeleton-sweep {
+  from {
+    background-position: 115% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+
+@media (min-width: 50rem) {
+  .arena-atmosphere__shade {
+    background:
+      linear-gradient(90deg, #0a0a0cf7 0%, #0a0a0cc4 39%, #0a0a0c18 78%),
+      linear-gradient(0deg, #0a0a0c, #0a0a0c24 42%, #0a0a0c0a);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-effects]
+    :is(
+      .arena-atmosphere__light,
+      .metal-glints span,
+      .hero-logo,
+      .route-content,
+      [data-reveal],
+      .loading-indicator > span,
+      .api-status button svg,
+      .skeleton,
+      .button
+    ) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

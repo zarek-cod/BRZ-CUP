@@ -1,5 +1,7 @@
 import { Component, type ReactNode } from 'react'
 import { PageShell } from '../../layouts/PageShell.tsx'
+import { Button } from '../ui/Button.tsx'
+import { PageHeading } from '../ui/PageHeading.tsx'
 
 export class AppErrorBoundary extends Component<
   { children: ReactNode },
@@ -15,14 +17,15 @@ export class AppErrorBoundary extends Component<
     if (this.state.failed) {
       return (
         <PageShell>
-          <h1>No se pudo abrir la página</h1>
-          <button
-            className="control"
-            type="button"
-            onClick={() => window.location.reload()}
-          >
-            Recargar página
-          </button>
+          <div className="container page-section">
+            <PageHeading
+              title="No se pudo abrir la página"
+              description="Recarga BRZ CUP para volver a intentarlo."
+            />
+            <Button onClick={() => window.location.reload()}>
+              Recargar página
+            </Button>
+          </div>
         </PageShell>
       )
     }

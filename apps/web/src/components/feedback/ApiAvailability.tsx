@@ -1,4 +1,6 @@
+import { RefreshCw } from 'lucide-react'
 import { useApiAvailability } from '../../hooks/useApiAvailability.ts'
+import { Button } from '../ui/Button.tsx'
 
 const messages = {
   checking: 'Comprobando la API…',
@@ -10,16 +12,20 @@ export function ApiAvailability() {
   const { status, retry } = useApiAvailability()
 
   return (
-    <div className="api-status">
-      <p role="status">{messages[status]}</p>
-      <button
-        className="control"
-        type="button"
+    <div className="api-status" data-api-state={status}>
+      <p role="status">
+        <span className="api-status__dot" aria-hidden="true" />
+        {messages[status]}
+      </p>
+      <Button
+        variant="ghost"
+        className="icon-button"
+        aria-label="Comprobar API"
         aria-disabled={status === 'checking'}
         onClick={retry}
       >
-        Comprobar API
-      </button>
+        <RefreshCw size={16} aria-hidden="true" />
+      </Button>
     </div>
   )
 }

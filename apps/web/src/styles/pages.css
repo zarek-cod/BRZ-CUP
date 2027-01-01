@@ -1,0 +1,308 @@
+.page-section {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+.narrow-page {
+  max-width: 51rem;
+}
+.page-section > :is(.card, .notice, .registration-layout) {
+  width: 100%;
+}
+.form-panel,
+.admin-panel {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: clamp(0.9rem, 3vw, 1.55rem);
+}
+.form-panel
+  > :is(.field, .form-grid, .form-stack, .player-fields, .notice, .empty-state),
+.admin-panel > :is(.table-container, .team-filters, .settings-controls) {
+  width: 100%;
+}
+.form-panel :is(h2, .tool-panel-header h2) {
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+.tool-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  width: 100%;
+  min-width: 0;
+}
+.tool-panel-header > h2 {
+  flex: 1;
+}
+.form-stack,
+.form-grid,
+.player-fields {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.form-grid {
+  border: 0;
+}
+.form-grid__wide {
+  grid-column: 1 / -1;
+}
+.player-fields fieldset {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+}
+.player-fields legend {
+  padding-inline: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+}
+.form-panel__actions {
+  width: 100%;
+  justify-content: space-between;
+}
+.form-panel__actions .button {
+  flex: 1 1 auto;
+}
+
+.registration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.registration-steps {
+  display: grid;
+  gap: 0.8rem;
+  padding: clamp(0.75rem, 2vw, 1.1rem);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+}
+.registration-steps ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.registration-steps .button {
+  width: 100%;
+  justify-content: flex-start;
+  padding-inline: 0.38rem;
+  text-align: start;
+}
+.registration-steps .button[aria-current='step'] {
+  --button-background: #2b1820;
+  --button-border: #9c4754;
+  --button-color: var(--color-brz-text);
+}
+.step-index {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 0.25rem;
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+  font-size: 0.75rem;
+}
+
+.admin-shell {
+  background: #0e0e12;
+}
+.admin-top__context {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-end: auto;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+.admin-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 1.1rem clamp(2rem, 5vw, 4rem);
+}
+.admin-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 0.1rem 0.7rem;
+  min-width: 0;
+}
+.admin-sidebar nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: #15151a;
+}
+.admin-sidebar :is(nav a, .admin-login-link) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 0.35rem;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 660;
+}
+.admin-sidebar :is(nav a, .admin-login-link):is(:hover, [aria-current]) {
+  border-color: #65525b;
+  color: var(--color-brz-text);
+  background: var(--surface-hover);
+}
+.admin-sidebar :is(nav a, .admin-login-link) svg {
+  flex: none;
+}
+.admin-sidebar nav a[aria-current] svg {
+  color: var(--red-text);
+}
+.admin-site-link {
+  margin-inline-start: auto;
+  padding-inline: 0.4rem;
+  font-size: 0.78rem;
+}
+.admin-content {
+  min-width: 0;
+}
+.admin-dashboard,
+.admin-access {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.admin-dashboard > :is(.stats-grid, .notice, .admin-panel),
+.admin-access > .form-panel {
+  width: 100%;
+}
+.admin-access {
+  max-width: 42rem;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.stat-card {
+  padding: clamp(0.6rem, 2vw, 1.2rem);
+}
+.stat-card svg {
+  margin-block-end: 0.6rem;
+  color: var(--red-text);
+}
+.stat-card h2 {
+  color: var(--text-secondary);
+  font: 650 clamp(0.73rem, 1.35vw, 0.92rem)/1.28 var(--body);
+}
+.stat-card p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin-top: 0.3rem;
+}
+.stat-card p span {
+  font: 700 2rem/1 var(--display);
+}
+.stat-card p small,
+.admin-panel p {
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+}
+.admin-panel .toast {
+  color: #e4f5ed;
+}
+.admin-panel h2 {
+  font-size: 1.9rem;
+}
+.admin-panel h2 + p {
+  margin-top: 0.35rem;
+}
+.team-filters,
+.settings-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 0.7rem;
+}
+.table-container {
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.data-table th {
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: clamp(0.78rem, 1.4vw, 0.875rem);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 36rem) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-panel__actions .button {
+    flex: initial;
+  }
+  .admin-top__context {
+    display: flex;
+    margin-inline-start: 0.65rem;
+  }
+  .team-filters {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  }
+  .settings-controls {
+    grid-template-columns: minmax(0, 16rem) auto;
+    justify-content: start;
+  }
+}
+
+@media (min-width: 50rem) {
+  .registration-layout {
+    grid-template-columns: minmax(13rem, 0.65fr) minmax(0, 2fr);
+  }
+  .registration-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .registration-steps .button {
+    padding-inline: 0.65rem;
+  }
+  .admin-grid {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .admin-sidebar {
+    display: grid;
+  }
+  .admin-sidebar nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-sidebar :is(nav a, .admin-login-link) {
+    justify-content: start;
+    padding-inline: 0.65rem;
+  }
+  .admin-site-link {
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .stats-grid {
+    gap: var(--space-3);
+  }
+}

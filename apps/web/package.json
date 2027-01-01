@@ -1,6 +1,6 @@
 {
   "name": "@brz-cup/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@brz-cup/contracts": "workspace:*",
+    "@fontsource/barlow-condensed": "catalog:",
+    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "catalog:"

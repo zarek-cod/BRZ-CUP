@@ -1,7 +1,7 @@
 import { healthPath, healthResponseSchema } from '@brz-cup/contracts'
 import { expect, test } from '@playwright/test'
 
-for (const width of [320, 360, 390, 430, 768, 1280, 1440]) {
+for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
   test(`la portada conecta con la API y se adapta a ${width} px`, async ({
     page,
   }) => {
@@ -16,9 +16,11 @@ for (const width of [320, 360, 390, 430, 768, 1280, 1440]) {
       'naturalWidth',
       2048,
     )
-    await expect(page.getByRole('contentinfo')).toHaveText(
-      'Software © 2027 ZAREK DEV · BRZ CUP',
-    )
+    await expect(
+      page
+        .getByRole('contentinfo')
+        .getByText('Software © 2027 ZAREK DEV · BRZ CUP', { exact: true }),
+    ).toBeVisible()
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(width)
@@ -26,6 +28,16 @@ for (const width of [320, 360, 390, 430, 768, 1280, 1440]) {
       .getByRole('button', { name: 'Comprobar API' })
       .boundingBox()
     expect(button?.height).toBeGreaterThanOrEqual(44)
+    for (const name of ['Inscripción de equipos', 'Consultar con código']) {
+      const link = await page
+        .locator('.hero-actions')
+        .getByRole('link', { name })
+        .boundingBox()
+      expect(link?.height).toBeGreaterThanOrEqual(44)
+      expect(link?.x).toBeGreaterThanOrEqual(0)
+      expect((link?.x ?? 0) + (link?.width ?? 0)).toBeLessThanOrEqual(width)
+    }
+    await expect(page.getByRole('timer')).toHaveText('Fecha por anunciar')
   })
 }
 
@@ -76,4 +88,23 @@ test('las rutas reservada y desconocida ofrecen volver al inicio', async ({
   await expect(
     page.getByRole('link', { name: 'Volver al inicio' }),
   ).toBeVisible()
+})
+
+test('la comprobación funciona sin los métodos nuevos de AbortSignal', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(AbortSignal, 'any', {
+      configurable: true,
+      value: undefined,
+    })
+    Object.defineProperty(AbortSignal, 'timeout', {
+      configurable: true,
+      value: undefined,
+    })
+  })
+  await page.goto('/')
+  await expect(page.locator('.api-status').getByRole('status')).toHaveText(
+    'API disponible',
+  )
 })
